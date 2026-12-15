@@ -33,7 +33,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <a href="#contact" className="nav-cta">Hire me</a>
+        <a href="#contact" className="nav-cta">Contact</a>
         <button className="menu-btn" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={20} /></button>
       </motion.nav>
 

@@ -4,9 +4,11 @@ export const profile = {
   name: 'Shahnad S',
   initials: 'SS',
   photo: './profile.jpg',
+  headline: 'Team Lead · Senior Frontend Engineer',
+  stackLine: 'React · TypeScript · Next.js · Node.js · Full Stack',
   roles: ['Team Lead', 'Frontend Engineer', 'React & TypeScript Expert', 'Full Stack Developer', 'AI-Driven Developer'],
   tagline:
-    'Team Lead and Senior Software Engineer with 8+ years building fast, SEO-ready React and TypeScript platforms for logistics, fintech and enterprise SaaS clients worldwide.',
+    'I lead frontend teams and build fast, accessible React and TypeScript platforms for logistics, fintech and enterprise SaaS clients in Europe, the US, the UK and the UAE.',
   location: 'Kerala, India',
   relocation: 'Open to relocate to Dubai, UAE · Available in 15 days',
   email: 'nshahnad90@gmail.com',

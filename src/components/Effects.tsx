@@ -1,90 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useSpring, useScroll, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, useSpring, useScroll, AnimatePresence } from 'framer-motion'
 import { profile } from '../data/portfolio'
 
-/** Animated aurora blobs, grid, grain and an interactive particle network. */
+/** Calm background: two soft glows and a faint grid. */
 export function Background() {
-  const ref = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = ref.current!
-    const ctx = canvas.getContext('2d')!
-    let w = 0, h = 0, raf = 0
-    const mouse = { x: -9999, y: -9999 }
-    type P = { x: number; y: number; vx: number; vy: number; r: number }
-    let pts: P[] = []
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio, 2)
-      w = window.innerWidth; h = window.innerHeight
-      canvas.width = w * dpr; canvas.height = h * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.min(90, Math.floor((w * h) / 16000))
-      pts = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.6 + 0.6,
-      }))
-    }
-    const onMove = (e: MouseEvent) => { mouse.x = e.clientX; mouse.y = e.clientY }
-
-    const tick = () => {
-      ctx.clearRect(0, 0, w, h)
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy
-        if (p.x < 0 || p.x > w) p.vx *= -1
-        if (p.y < 0 || p.y > h) p.vy *= -1
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy)
-        if (d < 120) { p.x += dx / d; p.y += dy / d }
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = 'rgba(200,190,255,0.7)'; ctx.fill()
-      }
-      for (let i = 0; i < pts.length; i++)
-        for (let j = i + 1; j < pts.length; j++) {
-          const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y)
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(124,92,255,${(1 - d / 130) * 0.35})`
-            ctx.lineWidth = 0.6
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
-          }
-        }
-      raf = requestAnimationFrame(tick)
-    }
-    resize(); tick()
-    window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', onMove)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); window.removeEventListener('mousemove', onMove) }
-  }, [])
-
   return (
     <div className="bg-layer" aria-hidden>
       <div className="blob blob-1" />
       <div className="blob blob-2" />
-      <div className="blob blob-3" />
       <div className="grid-overlay" />
-      <canvas ref={ref} className="bg-canvas" />
-      <div className="noise" />
     </div>
-  )
-}
-
-export function Cursor() {
-  const x = useMotionValue(-500), y = useMotionValue(-500)
-  const gx = useSpring(x, { stiffness: 80, damping: 20 }), gy = useSpring(y, { stiffness: 80, damping: 20 })
-  const dx = useSpring(x, { stiffness: 900, damping: 40 }), dy = useSpring(y, { stiffness: 900, damping: 40 })
-  const [big, setBig] = useState(false)
-  useEffect(() => {
-    const move = (e: MouseEvent) => {
-      x.set(e.clientX); y.set(e.clientY)
-      setBig(!!(e.target as HTMLElement).closest('a,button,input,textarea'))
-    }
-    window.addEventListener('mousemove', move)
-    return () => window.removeEventListener('mousemove', move)
-  }, [x, y])
-  return (
-    <>
-      <motion.div className="cursor-glow" style={{ x: gx, y: gy }} />
-      <motion.div className="cursor-dot" style={{ x: dx, y: dy }} animate={{ scale: big ? 3.2 : 1 }} />
-    </>
   )
 }
 
@@ -102,26 +27,31 @@ const WELCOME = [
   { text: 'أهلاً وسهلاً', lang: 'ar' },
   { text: 'Welcome', lang: 'en' },
 ]
-const WORD_MS = 380
-const LOADER_MS = WELCOME.length * WORD_MS + 700
+const WORD_MS = 200
+const LOADER_MS = WELCOME.length * WORD_MS + 300
+const SEEN_KEY = 'welcome-seen'
 
 export function Loader({ onDone }: { onDone: () => void }) {
-  const [show, setShow] = useState(true)
+  // Returning visitors in the same session skip the welcome entirely.
+  const [show, setShow] = useState(() => sessionStorage.getItem(SEEN_KEY) !== '1')
   const [w, setW] = useState(0)
   useEffect(() => {
+    if (!show) { onDone(); return }
+    sessionStorage.setItem(SEEN_KEY, '1')
     const iv = setInterval(() => setW((n) => Math.min(n + 1, WELCOME.length - 1)), WORD_MS)
     const t = setTimeout(() => setShow(false), LOADER_MS)
     return () => { clearInterval(iv); clearTimeout(t) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const word = WELCOME[w]
   return (
     <AnimatePresence onExitComplete={onDone}>
       {show && (
-        <motion.div className="loader" exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}>
+        <motion.div className="loader" exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}>
           <div style={{ textAlign: 'center' }}>
             <div className="loader-word">
               <AnimatePresence mode="wait">
-                <motion.span key={word.lang} lang={word.lang} className="grad-text" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.18 }}>
+                <motion.span key={word.lang} lang={word.lang} className="grad-text" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.12 }}>
                   {word.text}
                 </motion.span>
               </AnimatePresence>
@@ -137,24 +67,9 @@ export function Loader({ onDone }: { onDone: () => void }) {
   )
 }
 
-/** Button/element that gently follows the cursor. */
-export function Magnetic({ children, strength = 0.35 }: { children: React.ReactNode; strength?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const x = useSpring(0, { stiffness: 200, damping: 15 }), y = useSpring(0, { stiffness: 200, damping: 15 })
-  return (
-    <motion.div
-      ref={ref}
-      style={{ x, y, display: 'inline-block' }}
-      onMouseMove={(e) => {
-        const r = ref.current!.getBoundingClientRect()
-        x.set((e.clientX - r.left - r.width / 2) * strength)
-        y.set((e.clientY - r.top - r.height / 2) * strength)
-      }}
-      onMouseLeave={() => { x.set(0); y.set(0) }}
-    >
-      {children}
-    </motion.div>
-  )
+/** Plain inline wrapper (the cursor-following effect was removed for a calmer feel). */
+export function Magnetic({ children }: { children: React.ReactNode; strength?: number }) {
+  return <div style={{ display: 'inline-block' }}>{children}</div>
 }
 
 /** Updates --mx / --my so .spot cards get a moving spotlight. */

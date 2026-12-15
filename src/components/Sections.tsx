@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform, animate } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform, animate } from 'framer-motion'
 import { Code2, Layers, Server, Wrench, ExternalLink, Send, Mail, MapPin, Sparkles, Users, GraduationCap, Award, Languages, Plane, Phone } from 'lucide-react'
 import { about, skills, techMarquee, projects, experience, profile, type Project } from '../data/portfolio'
 import { SectionHead, spotlight, Magnetic } from './Effects'
@@ -28,7 +28,7 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
 export function About() {
   return (
     <section id="about" className="section">
-      <SectionHead eyebrow="01 — About me" title={<>Designing with code, <span className="grad-text">building with heart.</span></>} />
+      <SectionHead eyebrow="About" title={<>Engineering leader who <span className="grad-text">still ships code</span></>} />
       <div className="about-grid">
         <div className="about-text">
           {about.paragraphs.map((p, i) => <motion.p key={i} {...reveal(i)}>{p}</motion.p>)}
@@ -41,7 +41,7 @@ export function About() {
         </div>
         <div className="stats">
           {about.stats.map((s, i) => (
-            <motion.div key={s.label} {...reveal(i)} whileHover={{ y: -6, rotate: i % 2 ? 1.5 : -1.5 }} className="glass stat spot" onMouseMove={spotlight}>
+            <motion.div key={s.label} {...reveal(i)} className="glass stat spot" onMouseMove={spotlight}>
               <div className="stat-value grad-text"><Counter to={s.value} suffix={s.suffix} /></div>
               <div className="stat-label">{s.label}</div>
             </motion.div>
@@ -81,12 +81,12 @@ export function Skills() {
   const rows = [techMarquee.slice(0, half), techMarquee.slice(half)]
   return (
     <section id="skills" className="section">
-      <SectionHead eyebrow="02 — Skills" title={<>My <span className="grad-text">toolbox</span></>} />
+      <SectionHead eyebrow="Expertise" title={<>Skills &amp; <span className="grad-text">technologies</span></>} />
       <div className="skills-grid">
         {skills.map((g, gi) => {
           const Icon = icons[g.icon]
           return (
-            <motion.div key={g.title} {...reveal(gi)} whileHover={{ y: -8 }} className="glass skill-card spot" onMouseMove={spotlight}>
+            <motion.div key={g.title} {...reveal(gi)} className="glass skill-card spot" onMouseMove={spotlight}>
               <div className="skill-head">
                 <div className="skill-icon"><Icon size={22} /></div>
                 <h3>{g.title}</h3>
@@ -113,31 +113,21 @@ export function Skills() {
 
 /* ---------------- Projects ---------------- */
 function ProjectCard({ p, i }: { p: Project; i: number }) {
-  const rx = useMotionValue(0), ry = useMotionValue(0)
-  const srx = useSpring(rx, { stiffness: 150, damping: 15 }), sry = useSpring(ry, { stiffness: 150, damping: 15 })
   return (
     <motion.article
       {...reveal(i % 3)}
       className={`glass project spot ${p.featured ? 'featured' : ''}`}
-      style={{ rotateX: srx, rotateY: sry }}
-      onMouseMove={(e) => {
-        spotlight(e)
-        const r = e.currentTarget.getBoundingClientRect()
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * 12)
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 12)
-      }}
-      onMouseLeave={() => { rx.set(0); ry.set(0) }}
+      onMouseMove={spotlight}
     >
-      <div className={`project-art ${p.images?.length ? 'has-shot' : ''}`} style={{ background: `linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})` }}>
+      <div className={`project-art ${p.images?.length ? 'has-shot' : 'placeholder'}`} style={{ background: `linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})` }}>
         {p.images?.length ? (
           p.images.slice(0, 2).map((src, k) => (
             <img key={src} src={src} alt={`${p.title} screenshot${p.images!.length > 1 ? ` ${k + 1}` : ''}`} loading="lazy" className={`project-shot ${k === 1 ? 'alt' : ''}`} />
           ))
         ) : (
           <>
-            <motion.div className="shape" style={{ width: 160, height: 160, top: -50, right: -40 }} animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 6, repeat: Infinity }} />
-            <motion.div className="shape" style={{ width: 90, height: 90, bottom: -30, left: 20, opacity: 0.6 }} animate={{ y: [0, -14, 0] }} transition={{ duration: 4, repeat: Infinity }} />
-            <span className="emoji">{p.emoji}</span>
+            <span className="placeholder-title">{p.title}</span>
+            <span className="placeholder-meta">{p.tags.slice(0, 3).join(' · ')}</span>
           </>
         )}
         {p.featured && <span className="featured-badge">★ Featured</span>}
@@ -163,7 +153,7 @@ export function Projects() {
   const visible = showAll ? projects : projects.slice(0, INITIAL_PROJECTS)
   return (
     <section id="projects" className="section">
-      <SectionHead eyebrow="03 — Work" title={<>Selected <span className="grad-text">projects</span></>} />
+      <SectionHead eyebrow="Selected work" title={<>Projects I've <span className="grad-text">built and led</span></>} />
       <div className="projects-grid">
         {visible.map((p, i) => <ProjectCard key={p.title} p={p} i={i} />)}
       </div>
@@ -192,7 +182,7 @@ export function Experience() {
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
   return (
     <section id="experience" className="section">
-      <SectionHead eyebrow="04 — Journey" title={<>Where I've <span className="grad-text">worked</span></>} />
+      <SectionHead eyebrow="Experience" title={<>Professional <span className="grad-text">experience</span></>} />
       <div className="timeline" ref={ref}>
         <div className="timeline-line-bg" />
         <motion.div className="timeline-line" style={{ scaleY }} />
@@ -254,12 +244,11 @@ export function Contact() {
   }
   return (
     <section id="contact" className="section">
-      <SectionHead eyebrow="05 — Contact" title={<>Let's build something <span className="grad-text">amazing</span></>} />
+      <SectionHead eyebrow="Contact" title={<>Let's <span className="grad-text">talk</span></>} />
       <motion.div {...reveal()} className="glass contact-wrap">
         <div style={{ position: 'relative' }}>
-          <Sparkles color="var(--accent)" />
-          <p className="contact-big" style={{ marginTop: 12 }}>Have an idea?<br /><span className="grad-text">Let's talk.</span></p>
-          <p style={{ color: 'var(--muted)', marginTop: 16 }}>My inbox is always open — whether it's a project, a role or just a hello, I'll get back to you soon.</p>
+          <p className="contact-big">Open to Team Lead and <span className="grad-text">Senior Frontend roles</span></p>
+          <p style={{ color: 'var(--muted)', marginTop: 16 }}>Based in India and ready to relocate to Dubai, UAE, with a 15-day notice period. Send a message or reach me directly; I usually reply within a day.</p>
           <div className="contact-info">
             <a href={`mailto:${profile.email}`}><Mail size={18} color="var(--accent)" /> {profile.email}</a>
             <a href={`tel:${profile.phone.replace(/\s/g, '')}`}><Phone size={18} color="var(--accent)" /> {profile.phone}</a>

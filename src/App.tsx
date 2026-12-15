@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
-import { Background, Cursor, Loader, ScrollProgress } from './components/Effects'
+import { Background, Loader, ScrollProgress } from './components/Effects'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import { About, Skills, Projects, Experience, Contact } from './components/Sections'
@@ -21,7 +21,6 @@ export default function App() {
     <>
       <Loader onDone={() => setReady(true)} />
       <Background />
-      <Cursor />
       <ScrollProgress />
       {ready && <Navbar />}
       <main>
@@ -33,7 +32,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="footer">
-        Designed &amp; built with <span style={{ color: 'var(--pink)' }}>♥</span> by {profile.name} · © {new Date().getFullYear()}
+        © {new Date().getFullYear()} {profile.name} · Team Lead &amp; Senior Frontend Engineer
       </footer>
       <AnimatePresence>
         {showTop && (
