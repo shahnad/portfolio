@@ -212,12 +212,45 @@ export function Experience() {
 }
 
 /* ---------------- Contact ---------------- */
+type SendStatus = 'idle' | 'sending' | 'sent' | 'error'
+
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault()
+  const [status, setStatus] = useState<SendStatus>('idle')
+
+  const openMailApp = () => {
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent('Hello from your portfolio')}&body=${body}`
+  }
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!profile.contactFormKey) return openMailApp()
+    // Hidden "botcheck" box: real visitors never tick it, spam bots usually do.
+    const botcheck = (e.currentTarget.elements.namedItem('botcheck') as HTMLInputElement | null)?.checked
+    if (botcheck) return
+    setStatus('sending')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: profile.contactFormKey,
+          subject: `Portfolio: new message from ${form.name}`,
+          from_name: 'Portfolio contact form',
+          name: form.name,
+          email: form.email,
+          replyto: form.email,
+          message: form.message,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`)
+      setStatus('sent')
+      setForm({ name: '', email: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
   }
   return (
     <section id="contact" className="section">
@@ -248,9 +281,21 @@ export function Contact() {
             <textarea id="message" placeholder=" " required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
             <label htmlFor="message">Your message</label>
           </div>
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
           <Magnetic strength={0.2}>
-            <button type="submit" className="btn btn-primary">Send message <Send size={17} /></button>
+            <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send message'} <Send size={17} />
+            </button>
           </Magnetic>
+          <div aria-live="polite" style={{ minHeight: 22, fontSize: 14 }}>
+            {status === 'sent' && <span style={{ color: 'var(--accent)' }}>✓ Thanks! Your message was sent. I'll get back to you soon.</span>}
+            {status === 'error' && (
+              <span style={{ color: 'var(--pink)' }}>
+                Sorry, that didn't send.{' '}
+                <a href={`mailto:${profile.email}`} style={{ textDecoration: 'underline' }}>Email me directly</a> instead.
+              </span>
+            )}
+          </div>
         </form>
       </motion.div>
     </section>

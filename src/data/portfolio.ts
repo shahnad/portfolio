@@ -11,6 +11,9 @@ export const profile = {
   relocation: 'Open to relocate to Dubai, UAE · Available in 15 days',
   email: 'nshahnad90@gmail.com',
   resumeUrl: './resume.pdf',
+  // Free Web3Forms access key (https://web3forms.com): contact-form messages get emailed to you.
+  // This key is meant to be public. Leave it empty to fall back to opening the visitor's email app.
+  contactFormKey: 'd75fa361-fc33-4d37-91ca-f165d226704b',
   available: true,
   socials: {
     github: 'https://github.com/shahnad',
