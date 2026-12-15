@@ -315,3 +315,20 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .project-shot.alt { opacity: 0; }
 .project:hover .project-shot.alt { opacity: 1; }
 .project-art.has-shot .featured-badge { z-index: 1; }
+
+/* Contact: labelled social profiles */
+.contact-label { margin-top: 28px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.contact-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.social-card {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--card-border); background: rgba(255,255,255,0.03); color: var(--muted);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s, color 0.3s;
+}
+.social-card:hover { color: var(--text); border-color: var(--primary); background: rgba(124,92,255,0.12); transform: translateY(-2px); }
+.social-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,0.06); color: var(--text); }
+.social-card strong { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
+.social-card small { display: block; font-size: 12px; font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.social-card > span:last-child { min-width: 0; }
+@media (max-width: 420px) { .contact-socials { grid-template-columns: 1fr; } }
+.contact-info a, .contact-info div { overflow-wrap: anywhere; }
+.contact-info svg { flex: none; }

@@ -10,6 +10,7 @@ export const profile = {
   location: 'Kerala, India',
   relocation: 'Open to relocate to Dubai, UAE · Available in 15 days',
   email: 'nshahnad90@gmail.com',
+  phone: '+91 85929 32234',
   resumeUrl: './resume.pdf',
   // Free Web3Forms access key (https://web3forms.com): contact-form messages get emailed to you.
   // This key is meant to be public. Leave it empty to fall back to opening the visitor's email app.
@@ -19,6 +20,7 @@ export const profile = {
     github: 'https://github.com/shahnad',
     linkedin: 'https://www.linkedin.com/in/shahnad-s-a8594bb7',
     stackoverflow: 'https://stackoverflow.com/users/9840345/shahnad-s',
+    npm: 'https://www.npmjs.com/package/react-edit-to-html',
   },
 }
 
