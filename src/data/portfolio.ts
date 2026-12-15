@@ -12,6 +12,7 @@ export const profile = {
   email: 'nshahnad90@gmail.com',
   phone: '+91 85929 32234',
   resumeUrl: './resume.pdf',
+  resumeFileName: 'Shahnad.S_FE_Lead_FullStack_Developer.pdf', // name the file saves as when downloaded
   // Free Web3Forms access key (https://web3forms.com): contact-form messages get emailed to you.
   // This key is meant to be public. Leave it empty to fall back to opening the visitor's email app.
   contactFormKey: 'd75fa361-fc33-4d37-91ca-f165d226704b',

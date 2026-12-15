@@ -53,7 +53,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <motion.p {...fadeUp(0.85)} className="hero-tagline">{profile.tagline}</motion.p>
         <motion.div {...fadeUp(1)} className="hero-actions">
           <Magnetic><a href="#projects" className="btn btn-primary">View my work <ArrowRight size={18} /></a></Magnetic>
-          <Magnetic><a href={profile.resumeUrl} className="btn btn-ghost" download><Download size={18} /> Resume</a></Magnetic>
+          <Magnetic><a href={profile.resumeUrl} className="btn btn-ghost" download={profile.resumeFileName}><Download size={18} /> Resume</a></Magnetic>
         </motion.div>
         <motion.div {...fadeUp(1.15)} className="hero-socials">
           <a className="icon-btn" href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
