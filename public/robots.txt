@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shahnad.github.io/sitemap.xml
+Sitemap: https://shahnad.github.io/portfolio/sitemap.xml
