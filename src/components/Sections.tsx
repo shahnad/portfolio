@@ -3,7 +3,7 @@ import { motion, useInView, useScroll, useTransform, animate } from 'framer-moti
 import { Code2, Layers, Server, Wrench, ExternalLink, Send, Mail, MapPin, Sparkles, Users, GraduationCap, Award, Languages, Plane, Phone } from 'lucide-react'
 import { about, skills, techMarquee, projects, experience, profile, type Project } from '../data/portfolio'
 import { SectionHead, spotlight, Magnetic } from './Effects'
-import { GithubIcon, LinkedinIcon, NpmIcon, StackOverflowIcon } from './Icons'
+import { GithubIcon, LinkedinIcon, StackOverflowIcon } from './Icons'
 
 const reveal = (i = 0) => ({
   initial: { opacity: 0, y: 50 },
@@ -248,12 +248,12 @@ export function Contact() {
       <motion.div {...reveal()} className="glass contact-wrap">
         <div style={{ position: 'relative' }}>
           <p className="contact-big">Open to Team Lead and <span className="grad-text">Senior Frontend roles</span></p>
-          <p style={{ color: 'var(--muted)', marginTop: 16 }}>Based in India and ready to relocate to Dubai, UAE, with a 15-day notice period. Send a message or reach me directly; I usually reply within a day.</p>
+          <p style={{ color: 'var(--muted)', marginTop: 16 }}>Send a message or reach me directly; I usually reply within a day.</p>
           <div className="contact-info">
             <a href={`mailto:${profile.email}`}><Mail size={18} color="var(--accent)" /> {profile.email}</a>
             <a href={`tel:${profile.phone.replace(/\s/g, '')}`}><Phone size={18} color="var(--accent)" /> {profile.phone}</a>
             <div><MapPin size={18} color="var(--accent)" /> {profile.location}</div>
-            <div><Plane size={18} color="var(--accent)" /> {profile.relocation}</div>
+
           </div>
           <p className="contact-label">Find me online</p>
           <div className="contact-socials">
@@ -261,7 +261,6 @@ export function Contact() {
               { label: 'GitHub', handle: 'github.com/shahnad', href: profile.socials.github, Icon: GithubIcon },
               { label: 'LinkedIn', handle: 'in/shahnad-s', href: profile.socials.linkedin, Icon: LinkedinIcon },
               { label: 'Stack Overflow', handle: 'users/9840345', href: profile.socials.stackoverflow, Icon: StackOverflowIcon },
-              { label: 'npm', handle: 'react-edit-to-html', href: profile.socials.npm, Icon: NpmIcon },
             ].map(({ label, handle, href, Icon }) => (
               <a key={label} className="social-card" href={href} target="_blank" rel="noreferrer">
                 <span className="social-icon"><Icon /></span>
