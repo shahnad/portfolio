@@ -370,3 +370,5 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   .hero > div:last-child { order: -1; }
   .hero-photo { width: min(170px, 46vw); margin: 0; }
 }
+@media (min-width: 700px) { .nowrap { white-space: nowrap; } }
+html, body { overflow-x: clip; }

@@ -33,7 +33,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         </motion.h1>
 
         <motion.p {...fadeUp(0.2)} className="hero-role">
-          {profile.headline}
+          {profile.headline.split(' · ').map((part, i) => (<span key={part} className="nowrap">{i > 0 && ' · '}{part}</span>))}
         </motion.p>
         <motion.p {...fadeUp(0.26)} className="hero-stack">{profile.stackLine}</motion.p>
 

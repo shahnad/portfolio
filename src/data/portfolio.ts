@@ -4,8 +4,8 @@ export const profile = {
   name: 'Shahnad S',
   initials: 'SS',
   photo: './profile.jpg',
-  headline: 'Team Lead · Senior Frontend Engineer',
-  stackLine: 'React · TypeScript · Next.js · Node.js · Full Stack',
+  headline: 'Team Lead · Senior Frontend Engineer · Full Stack Engineer',
+  stackLine: 'React · TypeScript · Next.js · Node.js · Express.js · Python',
   roles: ['Team Lead', 'Frontend Engineer', 'React & TypeScript Expert', 'Full Stack Developer', 'AI-Driven Developer'],
   tagline:
     'I lead frontend teams and build fast, accessible React and TypeScript platforms for logistics, fintech and enterprise SaaS clients in Europe, the US, the UK and the UAE.',
