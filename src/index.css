@@ -372,3 +372,4 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 }
 @media (min-width: 700px) { .nowrap { white-space: nowrap; } }
 html, body { overflow-x: clip; }
+.visit-counter { display: block; margin: 14px auto 0; height: 20px; opacity: 0.85; }
